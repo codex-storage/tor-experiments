@@ -10,5 +10,7 @@ keywords = ["tor", "privacy", "anonymity"]
 anyhow = "1.0.75"
 arti-client = { version = "0.35", features = ["full"] }
 arti-ureq = "0.35"
+tor-rtcompat = "0.35"
 tor-circmgr = "0.35"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-util"] }
+futures = "0.3.14"
