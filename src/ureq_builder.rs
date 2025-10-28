@@ -5,10 +5,10 @@ use arti_ureq::ureq::tls::RootCerts;
 /// Build a Connector from the Tor client and chosen TLS provider.
 /// This is a ureq connector, and here we are giving it out already created tor client + tls
 pub fn make_connector(
-    tor_client: arti_client::TorClient<arti_ureq::tor_rtcompat::PreferredRuntime>,
+    tor_client: arti_client::TorClient<tor_rtcompat::PreferredRuntime>,
     tls_provider: ureq::tls::TlsProvider,
-) -> Result<arti_ureq::Connector<arti_ureq::tor_rtcompat::PreferredRuntime>> {
-    let builder = arti_ureq::Connector::<arti_ureq::tor_rtcompat::PreferredRuntime>::builder()
+) -> Result<arti_ureq::Connector<tor_rtcompat::PreferredRuntime>> {
+    let builder = arti_ureq::Connector::<tor_rtcompat::PreferredRuntime>::builder()
         .context("Failed to create ConnectorBuilder")?
         .tor_client(tor_client)
         .tls_provider(tls_provider);
@@ -18,7 +18,7 @@ pub fn make_connector(
 
 /// Build a `ureq::Agent`
 pub fn make_ureq_agent(
-    connector: arti_ureq::Connector<arti_ureq::tor_rtcompat::PreferredRuntime>,
+    connector: arti_ureq::Connector<tor_rtcompat::PreferredRuntime>,
     tls_provider: ureq::tls::TlsProvider,
 ) -> Result<ureq::Agent> {
     // Build ureq TLS config

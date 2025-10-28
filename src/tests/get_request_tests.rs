@@ -1,5 +1,5 @@
 #[cfg(test)]
-mod tests {
+pub mod tests {
     use anyhow::Result;
     use arti_client::TorClient;
     use crate::ureq_builder::*;
@@ -12,7 +12,7 @@ mod tests {
     const TEST_URL_PATH_HTTP_PLAIN: &str = "/api/ip";
     // We will use the following onion address with the tor client.
     const TEST_ONION: &str = "2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion";
-    const TEST_ONION_PATH: &str = "/";
+    pub const TEST_ONION_PATH: &str = "/";
     /// Builds all components
     fn build_ureq_agent() -> Result<Agent> {
         let tls = choose_tls_provider();
